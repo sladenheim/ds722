@@ -35,7 +35,7 @@ The probability
 - $P(A\mid B)$ is called the posterior
 - $P(A)$ is called the prior
 - $P(B\mid A)$ is called the likelihood
-- $P(B)$ total probability or evidence
+- $P(B)$ is called the total probability or evidence
 
 This formula tells us that $P(A\mid B)\propto P(B\mid A)P(A)$.
 
@@ -62,7 +62,7 @@ First define the experiment:
 - choose a bowl at random
 - draw one cookie at random
 
-The sample space space is
+The sample space is
 
 $$
 \Omega = \{ (B_{1}, V), (B_{1},C), (B_{2}, V), (B_{2}, C)\},
@@ -111,7 +111,7 @@ $$\small \begin{align*}
 Using that
 
 - $\small P(\text{Bowl 1}) = 1/2$,
-- $\small P(\text{Vanilla} \vert \text{Bowl 1}) = 30/40$, and
+- $\small P(\text{Vanilla} \vert \text{Bowl 1}) = 3/4$, and
 - $\small P(\text{Vanilla}) = 5/8$,
 
 we have
@@ -178,7 +178,7 @@ Cookies:
 :::
 
 
-Over a set of *i* hypotheses, we say:
+Over a set of hypotheses $H_i$, we say:
 
 $$
 \small P(D) = \sum_i{P(H_i)P(D \vert H_i)}. 
@@ -195,7 +195,7 @@ Is there a way to keep track of this process?
 
 ## Bayes Table
 
-A Bayes table is table that keeps track of the probabilities of all hypotheses as we update them using our data.
+A Bayes table is a table that keeps track of the probabilities of all hypotheses as we update them using our data.
 
 Let's go step by step to create a Bayes table for the cookie problem. First, we need a table that contains all possible hypotheses, one row for each hypothesis:
 
@@ -209,10 +209,10 @@ table
 
 ---
 
-Next, we add the prior probabilities of each hypothesis. Our prior is that it was equally likely to get a vanilla cookie from either bowl.
+Next, we add the prior probabilities of each hypothesis. Our prior is that we were equally likely to choose either bowl.
 
 ::: {.notes}
-Link up $H_{1}$ notation and $
+Link up the $H_{1}$, $H_{2}$ notation with Bowl 1 and Bowl 2.
 :::
 
 ```{python}
@@ -223,7 +223,7 @@ table
 
 ---
 
-The likelihood of each hypothesis is the fraction of cookies in each bowl that is vanilla. For example, 
+The likelihood of the data under each hypothesis is the fraction of cookies in each bowl that is vanilla. For example, 
 
 $$
 \small P(D\,\vert\,\text{Bowl 1}) = \frac{30}{40} = 0.75.
@@ -284,7 +284,7 @@ Let's use the Bayesian framework to understand this problem.
 
 ::: {.notes}
 Introduce the setup with the doors,
-we pick door 1, monty open's door 3.
+we pick door 1, Monty opens door 3.
 :::
 
 ---
@@ -310,7 +310,7 @@ We must determine:
 ::::
 
 ::: {.notes}
-Data is hosts actions (causes us to update our prior beliefs)
+Data is the host's action (causes us to update our prior beliefs)
 
 Without loss of generality, suppose we originally picked door 1. Now Monty opens a door (let's say door 3, again without loss of generality) to reveal a gag prize. So the door that is open gives us the data.
 :::
@@ -321,7 +321,7 @@ Hypothesis 1: The prize is behind door 1. What is $P(D\mid H_{1})$?
 
 Hypothesis 2: The prize is behind door 2. What is $P(D\mid H_{2})$?
 
-Hypothesis 3: The prize is behind door 3. $P(D\mid H_{3})$?
+Hypothesis 3: The prize is behind door 3. What is $P(D\mid H_{3})$?
 
 
 ::: {.notes}
@@ -364,7 +364,7 @@ Turns out there is a 2/3 probability the prize is behind door 2! We should switc
 
 ## Prior and Posterior Distributions
 
-The set of prior probabilities are in reality a *prior distribution*. Likewise, the set of *posterior probabilities* are in reality a *posterior distribution* across hypotheses. 
+The set of prior probabilities is in reality a *prior distribution*. Likewise, the set of *posterior probabilities* is in reality a *posterior distribution* across hypotheses. 
 
 Let's reformulate the cookie problem using distributions.
 
