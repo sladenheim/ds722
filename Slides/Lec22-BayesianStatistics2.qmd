@@ -728,11 +728,11 @@ Now that we understand how to interpret confidence intervals, the next question 
 
 ## Mean of a Normal Distribution
 
-Let $x^{(1)}, x^{(2)},, ..., x^{(n)}$ be a random sample from a population that has a _**normal distribution with unknown mean**_ $\mu$ _**and known variance**_ $\sigma^2$. <br>
+Let $X_1, X_2, \ldots, X_n$ be a random sample from a population that has a _**normal distribution with unknown mean**_ $\mu$ _**and known variance**_ $\sigma^2$. <br>
 Denote the _**sample mean**_ as
 
 $$
-M = \overline{X} = \frac{1}{n} \sum_{i=1}^n x^{(i)}.
+M = \overline{X} = \frac{1}{n} \sum_{i=1}^n X_i.
 $$ 
 
 ---
