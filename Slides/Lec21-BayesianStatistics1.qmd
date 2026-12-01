@@ -305,7 +305,6 @@ What is our *data* in this scenario?
 :::: {.fragment}
 We must determine:
 
-- what are the *hypotheses*?
 - what is the *likelihood* of the data under each hypothesis? 
 ::::
 
