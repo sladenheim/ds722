@@ -168,7 +168,7 @@ It is defined for complex numbers $\alpha$ with positive real parts.
 
 This function appears in the Gamma distribution, Chi-Square distribution, and Beta distributions.
 
-Interestingly for positive real integers $n$, we have $\Gamma(n)=n!$.
+Interestingly, for positive integers $n$, we have $\Gamma(n)=(n-1)!$.
 
 ::: {.notes}
 $\Gamma(\alpha+1)=\alpha\Gamma(\alpha)$, $\Gamma(1/2)=\sqrt{pi}$.
