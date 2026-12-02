@@ -90,7 +90,7 @@ Bayesian inference is carried out in the following way:
 
 ::: {.notes}
 1. This expresses our belief about the parameter $\theta$.
-1. This is our prior, we have switched from $f(x;\theta)$ to $f(x\mid \theta)$.
+1. This is the likelihood, we have switched from $f(x;\theta)$ to $f(x\mid \theta)$.
 1. The posterior
 :::
 
