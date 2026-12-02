@@ -66,7 +66,7 @@ The Bayesian point of view is based on
 
 - Probability describes degree of belief.
 - We *can* make probability statements about parameters, even though they are fixed constants.
-- We make inferences about a parameter $\theta$ by producing its probability distribution for $\theta$. 
+- We make inferences about a parameter $\theta$ by producing a probability distribution for $\theta$. 
 
 ::: {.notes}
 Inferences, i.e., point estimates, etc. are extracted from this distribution!
@@ -136,7 +136,7 @@ $$f(x_{1},\ldots, x_{n}\mid \theta)=\prod_{i=1}^{n}f(x_{i}\mid\theta)=\mathcal{L
 Consequently
 
 $$
-f(\theta\mid x) = \frac{\mathcal{L}_{n}(\theta)f(\theta)}{\int f(x\mid\theta)f(\theta)d\theta} = \frac{\mathcal{L}_{n}(\theta)f(\theta)}{c_{n}} \propto \mathcal{L}_{n}(\theta)f(\theta),
+f(\theta\mid x_{1},\ldots,x_{n}) = \frac{\mathcal{L}_{n}(\theta)f(\theta)}{\int \mathcal{L}_{n}(\theta)f(\theta)d\theta} =\frac{\mathcal{L}_{n}(\theta)f(\theta)}{c_{n}} \propto \mathcal{L}_{n}(\theta)f(\theta),
 $$
 
 where
@@ -171,7 +171,7 @@ This function appears in the Gamma distribution, Chi-Square distribution, and Be
 Interestingly, for positive integers $n$, we have $\Gamma(n)=(n-1)!$.
 
 ::: {.notes}
-$\Gamma(\alpha+1)=\alpha\Gamma(\alpha)$, $\Gamma(1/2)=\sqrt{pi}$.
+$\Gamma(\alpha+1)=\alpha\Gamma(\alpha)$, $\Gamma(1/2)=\sqrt{\pi}$.
 :::
 
 ---
@@ -272,14 +272,12 @@ plt.show()
 ::: {.notes}
 The colors come from the phase, this is the angle between the positive real axis and the line from the point to the origin (x,y) in the complex plane.
 
-The contour lines represent levels of log(1+magnitude) of complex number. Shows how the magnitude of $\Gamma(z)$ grows or shrinks. Near poles the magnitude blows up, tighlyt clustered contours. 
+The contour lines represent levels of log(1+magnitude) of complex number. Shows how the magnitude of $\Gamma(z)$ grows or shrinks. Near poles the magnitude blows up, tightly clustered contours. 
 
 Away from poles contours spread out showing smoother growth.
 
-Observe symmetry, rapid growth in widely spaced contours
+Observe symmetry, and slower growth where contours are widely spaced.
 :::
-
----
 
 ## Gamma Distribution
 
@@ -294,11 +292,11 @@ where $\alpha,\beta>0$.
 Observe that if $X\sim\operatorname{Gamma}(1,\beta)$ we recover the exponential distribution.
 
 ::: {.notes}
-The Gamma distribution generalizes several key probability models (exponential, chi-squared), captures time waiting processes, and underpins many statistical, engineering, and scientific applications.
+The Gamma distribution generalizes several key probability models (exponential, chi-squared), captures waiting time processes, and underpins many statistical, engineering, and scientific applications.
 
 Occurs in Bayesian inference as conjugate priors when the likelihood is Poisson
 
-Used in reliability analysis and survival models to describes lifetimes of systems
+Used in reliability analysis and survival models to describe lifetimes of systems
 
 :::
 
@@ -451,23 +449,6 @@ Observe that the posterior is a Beta distribution if we set $\alpha=s+1$ and $\b
 
 ---
 
-
-::: {.notes}
-$$
-\begin{align}
-\mathcal{L}_{n}(\theta)f(\theta) &= \prod_{i=1}^{n} \theta^{x_{i}}(1-\theta)^{1-x_{i}} \\
-&= \theta^{s}(1-\theta)^{n-s} \\
-&= \theta^{s+1-1}(1-\theta)^{n-s+1-1}
-\end{align}
-$$
-
-where $s=\sum_{i=1}^{n}x_{i}$.
-
-Observe that the posterior is a Beta distribution if we set $\alpha=s+1$ and $\beta=n-s+1$. 
-:::
-
----
-
 We showed that for a uniform prior $f(\theta)=1$ and Bernoulli data, that the posterior distribution 
 $$
 \small
@@ -493,7 +474,7 @@ $$
 \theta\mid x_{1},\ldots, x_{n}\sim \operatorname{Beta}(\alpha+s, \beta+n-s).
 $$
 
-We say that a prior distribution is a *conjugate prior* when the prior and posterior come from the same family of distribution.
+We say that a prior distribution is a *conjugate prior* when the prior and posterior come from the same family of distributions.
 
 ## Bayesian Point Estimates
 
@@ -507,7 +488,7 @@ We can compute a point estimate using the posterior distribution.
 To calculate the mean $\bar{\theta}$ of the posterior we calculate
 
 $$
-\bar{\theta} = \int \theta f(\theta\mid x_{1},\ldots x_{n})d\theta = \frac{\int\theta f(\theta\mid x_{1},\ldots x_{n})d\theta}{\int\mathcal{L}_{n}(\theta)f(\theta)d\theta}.
+\bar{\theta} = \int \theta f(\theta\mid x_{1},\ldots, x_{n})d\theta = \frac{\int\theta \mathcal{L}_{n}(\theta)f(\theta)d\theta}{\int\mathcal{L}_{n}(\theta)f(\theta)d\theta}.
 $$
 ::::
 
@@ -623,12 +604,12 @@ $$
 For a generic $\alpha$, we need to determine values $a$ and $b$ for which
 
 $$
-\int_{-\infty}^{a}f(\theta\mid x_{1,\ldots, x_{n}})d\theta = \int_{b}^{\infty}f(\theta\mid x_{1,\ldots, x_{n}})d\theta = \frac{\alpha}{2}.
+\int_{-\infty}^{a}f(\theta\mid x_{1},\ldots, x_{n})d\theta = \int_{b}^{\infty}f(\theta\mid x_{1},\ldots, x_{n})d\theta = \frac{\alpha}{2}.
 $$
 
 ::: {.notes}
 $$
-1 = \int_{-\infty}^{\infty}f(\theta\mid x_{1,\ldots, x_{n}})d\theta = \int_{-\infty}^{a}f(\theta\mid x_{1,\ldots, x_{n}})d\theta + \int_{a}^{b}f(\theta\mid x_{1,\ldots, x_{n}})d\theta + \int_{b}^{\infty}f(\theta\mid x_{1,\ldots, x_{n}})d\theta
+1 = \int_{-\infty}^{\infty}f(\theta\mid x_{1},\ldots, x_{n})d\theta = \int_{-\infty}^{a}f(\theta\mid x_{1},\ldots, x_{n})d\theta + \int_{a}^{b}f(\theta\mid x_{1},\ldots, x_{n})d\theta + \int_{b}^{\infty}f(\theta\mid x_{1},\ldots, x_{n})d\theta
 $$
 :::
 
@@ -660,7 +641,7 @@ import scipy.stats as stats
 
 rng = default_rng(13)
 
-# Data from 2020 for SAT scores nationwide from above link
+# Data from 2020 for SAT scores nationwide
 mu = 1050
 sig = 216
 #
@@ -774,7 +755,7 @@ ax.fill_between(x_shade, y_shade, color='orange', alpha=0.6, label=f'Area = {alp
 # ax.text(z_alpha + 0.1, 0.02, f'z({alpha}) = {z_alpha:.2f}', color='red')
 
 # Labels and title
-ax.set_title(f'Standard Normal Distribution with Upper {alpha}% Tail Shaded', fontsize=14)
+ax.set_title(f'Standard Normal Distribution with Upper {alpha*100:.0f}% Tail Shaded', fontsize=14)
 ax.set_xlabel('z', fontsize=12)
 ax.set_ylabel('Density', fontsize=12)
 ax.legend()
@@ -798,11 +779,11 @@ $$\small{P\left(M - z(\alpha/2) \frac{\sigma}{\sqrt{n}} \leq \mu \leq M + z(\alp
 
 ---
 
-This implies that the probability that $\mu$ lies in the interval 
+This implies that the random interval
 
 $$\left[M - z(\alpha/2)  \frac{\sigma}{\sqrt{n}}, M + z(\alpha/2)  \frac{\sigma}{\sqrt{n}}\right]$$
 
-is approximately $1-\alpha.$ In other words, this is a _**$100(1-\alpha)\%$ confidence interval**_ for the population mean, $\mu$.
+contains $\mu$ with probability $1-\alpha.$ In other words, this is a _**$100(1-\alpha)\%$ confidence interval**_ for the population mean, $\mu$.
 
 
 ## Summary
@@ -813,3 +794,4 @@ In this lecture we covered:
 - Gamma and Beta distributions
 - Conjugate priors
 - Bayesian point estimates and credible intervals
+- Frequentist confidence intervals
