@@ -9,9 +9,9 @@ In this lecture we start to cover sequences of dependent random variables.
 
 In particular, we will introduce **Markov chains**.
 
-A Markov chain is a stochastic process for which the distribution $X_{t}$ depends only on $X_{t-1}$.
+A Markov chain is a stochastic process for which the distribution of $X_{t}$ depends only on $X_{t-1}$.
 
-Markov chains are fundamental building blocks of other methods, i.e., Markov Chain Monte Carlo and Hidden Markov methods.
+Markov chains are fundamental building blocks of other methods, e.g., Markov Chain Monte Carlo and Hidden Markov models.
 
 ::: {.notes}
 We have predominantly considered IID sequences of random variables.
@@ -25,16 +25,16 @@ Define and cover
 - Markov chains
 - Steady-state
 - Detailed balance
-- Regular stochastic matrices
+- Regular Markov chains
 
 
 ## Stochastic Process
 
-A *stochastic process* $\{X_{t}: t\in T \}$ is a collection of random variables.
+A *stochastic process* $\{X_{t}: t\in \mathcal{T} \}$ is a collection of random variables.
 
 The variables $X_{t}$ take values in some set $\mathcal{X}$ called the *state space*.
 
-The set $T$ is called the *index set*.
+The set $\mathcal{T}$ is called the *index set*.
 
 ::: {.notes}
 The index set can be thought of as time. It can be discrete or continuous.
@@ -70,7 +70,7 @@ where $\text{past}_{i}=(x_{1},\ldots, x_{i-1})$.
 
 A *Markov chain* is a stochastic process for which the distribution of $X_{t}$ depends only on $X_{t-1}$.
 
-The stochastic process $\{X_{n}: n\in T \}$ is a *Markov chain* if 
+The stochastic process $\{X_{n}: n\in \mathcal{T} \}$ is a *Markov chain* if 
 $$
 P(X_{n}=x\mid X_{0},\ldots, X_{n-1}) = P(X_{n}=x\mid X_{n-1}).
 $$
@@ -92,7 +92,7 @@ Most texts use $X_{n}$ to index.
 We can represent a Markov chain with the following directed acyclic graph (DAG)
 
 $$
-X_{0}\boldsymbol{\rightarrow} X_{1}\boldsymbol{\rightarrow} X_{2}\boldsymbol{\rightarrow} \cdots X_{n}\boldsymbol{\rightarrow} \cdots
+X_{0}\boldsymbol{\rightarrow} X_{1}\boldsymbol{\rightarrow} X_{2}\boldsymbol{\rightarrow} \cdots\boldsymbol{\rightarrow} X_{n}\boldsymbol{\rightarrow} \cdots
 $$
 
 Each variable has a single parent which is the previous observation.
@@ -146,7 +146,7 @@ The Markov property is required to define a Markov chain.
 
 ---
 
-Given a finite set of states $\mathcal{X}$, a process $X_0, X_1, \ldots$ is a Markov chain on $\mathcal{X}$ if, when the process is in state $j$, the probability that its next  state is $i$ depends only on $j$:
+Given a finite set of states $\mathcal{X}$, a process $X_0, X_1, \ldots$ is a Markov chain on $\mathcal{X}$ if, when the process is in state $j$, the probability that its next state is $i$ depends only on $j$:
 
 $$
 \small
@@ -186,7 +186,7 @@ To move between the two you need only transpose the column stochastic matrix.
 
 ## Weather Transition Matrix
 
-![](figures/Sunny_Rainy2.png){fig-align="center" width="80px"}
+![](figures/Sunny_Rainy2.png){fig-align="center"}
 
 We can see that if at time $\small t=0$ the chain is in the *sunny* state, at time $\small t=1$ it will either be in a *sunny* state (with probability 0.8) or *rainy* state (with probability 0.2).
 
@@ -320,7 +320,7 @@ That is, if we know the initial probability distribution at time 0, we can find 
 
 ---
 
-__Example__: If an arbitrary day in Boston has an 80% chance of being sunny, we can calculate whether it will be sunny two days later.
+__Example__: If an arbitrary day in Boston has an 80% chance of being sunny, we can calculate the probability that it will be sunny two days later.
 
 We consider an initial probability distribution over states:
     
@@ -340,16 +340,16 @@ $$
 
 ## Vote Prediction
 
-Suppose you live in a country with three political parties $A$, $B$, and $C$.
- We use $A_k, B_k,$ and $C_k$ to denote the percentage of voters voting for that party in election $k$.
+Suppose you live in a country with three political parties $P$, $Q$, and $R$.
+ We use $P_k, Q_k,$ and $R_k$ to denote the proportion of voters voting for that party in election $k$.
 
 :::: {.columns}
 ::: {.column width="40%"}
 ![](figures/vote_prediction.png){fig-align="center"}
 :::
 ::: {.column width="60%"}
-Suppose that initially 40% of citizens vote for party $A$,
-30% vote for party $B$, and 30% vote for party $C.$
+Suppose that initially 40% of citizens vote for party $P$,
+30% vote for party $Q$, and 30% vote for party $R.$
 
 We will predict the vote distribution in the next two elections.
 :::
@@ -371,7 +371,7 @@ What is the initial distribution?
 What is the transition matrix?
 
 :::
-:::
+::::
 
 ::: {.notes}
 The initial state distribution is $\small{\mathbf{x}_0=\begin{bmatrix} 0.4\\ 0.3 \\ 0.3\end{bmatrix}.}$
@@ -467,7 +467,7 @@ Did we see any other examples of column stochastic matrices this semester? What 
 ::::
 
 :::: {.fragment}
-Perron-Frobenius tells us that 1 is always an eigenvalue of $T$. The associated eigenvector $\boldsymbol{\pi}$ is the steady-state probability vector.
+Perron-Frobenius tells us that 1 is always an eigenvalue of $T$. An associated eigenvector $\boldsymbol{\pi}$, normalized so its entries sum to 1, is a steady-state probability vector.
 ::::
 
 ::: {.notes}
@@ -570,11 +570,11 @@ Check that $\pi_i T_{ji} = \pi_j T_{ij}$ for all $i$, $j$ where $\boldsymbol{\pi
 To check if it is in detailed balance, we need to confirm that $\pi_i T_{ji} = \pi_j T_{ij}$ for all $i$, $j$ for
 $\small{T = \begin{bmatrix}0.8&0.2&0.3\\0.1&0.6&0.3\\0.1&0.2&0.4\end{bmatrix}}$ and $\small{\boldsymbol{\pi} = \begin{bmatrix}\frac{6}{11}\\\frac{3}{11}\\\frac{2}{11}\end{bmatrix}}.$
 
-We do not need to check cases where $i=j.$ For example, for $i=1$ and $j=1,$ the detailed balance equation is $\small{\pi_1 T_{1,1} = \pi_1 T_{1,1}}$ is always true.
+We do not need to check cases where $i=j.$ For example, for $i=j=0,$ the detailed balance equation $\small{\pi_0 T_{0,0} = \pi_0 T_{0,0}}$ is always true.
 
-- $\small{i=1}$ and $\small{j=2}:$ $\small{\frac{6}{11} \cdot 0.1 \stackrel{}{=} \frac{3}{11} \cdot 0.2}$
-- $\small{i=1}$ and $\small{j=3}:$ $\small{\frac{6}{11} \cdot 0.1 = \frac{2}{11} \cdot 0.3}$
-- $\small{i=2}$ and $\small{j=3}:$ $\small{\frac{3}{11} \cdot 0.2  =  \frac{2}{11} \cdot 0.3}$
+- $\small{i=0}$ and $\small{j=1}:$ $\small{\frac{6}{11} \cdot 0.1 \stackrel{}{=} \frac{3}{11} \cdot 0.2}$
+- $\small{i=0}$ and $\small{j=2}:$ $\small{\frac{6}{11} \cdot 0.1 = \frac{2}{11} \cdot 0.3}$
+- $\small{i=1}$ and $\small{j=2}:$ $\small{\frac{3}{11} \cdot 0.2  =  \frac{2}{11} \cdot 0.3}$
 :::
 
 ## Regular Markov Chains
