@@ -1,0 +1,544 @@
+---
+title: "Final Review"
+jupyter: python3
+---
+
+## Course Overview
+
+Three main components:
+
+1. Linear algebra
+1. Optimization
+1. Probability
+
+## Linear Algebra
+
+- Vectors and Matrices (Lectures 1, 2)
+- Orthogonality and Projections (Lecture 3)
+- Least Squares (Lecture 5)
+- Eigenvalues (Lecture 7)
+- SVD (Lecture 8)
+
+## Optimization
+
+- Derivatives (Lecture 9)
+- Gradient descent (Lectures 11-12)
+- Newton's method (Lecture 13)
+
+## Probability
+
+- Integration (Lecture 14)
+- Probability Basics (Lecture 15)
+- Random variables and distributions (Lecture 16)
+- Expectation, Variance, Moments (Lecture 17)
+- Parameter Estimation (Lecture 19)
+- Bayesian Statistics (Lectures 20-21)
+- Markov Chains (Lecture 22)
+
+## Course Evaluations
+
+Please submit your course evaluations.
+
+Your feedback is valuable to us and does help improve the course!
+
+
+## Exam Advice
+
+- The exam is closed book and 105 minutes. A page of differentiation rules and the gradient/Hessian definitions is provided.
+- Focus on core concepts and common problem types; know key definitions and when to apply them.
+- Show clear steps and reasoning for partial credit.
+- Check your answers when possible
+- If stuck, try special cases, simpler versions, or write what you know to earn partial credit.
+
+::: {.notes}
+You've learned a lot so far. This is an attempt to show what you have learned!
+:::
+
+## Linear Algebra: Topic Focus
+
+- Orthogonality of vectors and matrices
+- Least Squares
+- Calculating Eigenvalues and Singular Values
+
+## Orthogonality
+
+Important to know:
+
+- $Q$ has orthonormal columns if $Q^{\top}Q = I$
+- A square $Q$ with $Q^{\top}Q=I$ is an orthogonal matrix, so $Q^{-1}=Q^{\top}$
+- $P$ is a projector if $P^{2}=P$, and an orthogonal projector if also $P=P^{\top}$
+
+---
+
+**Example**
+
+Let $Q\in\mathbb{R}^{m\times n}$ have orthonormal columns. Show that $P=QQ^{\top}$ is an orthogonal projector.
+
+::: {.notes}
+Use $Q^{\top}Q=I$:
+$$
+P^{2} = (QQ^{\top})(QQ^{\top}) = Q(Q^{\top}Q)Q^{\top} = QIQ^{\top} = QQ^{\top} = P,
+$$
+so $P$ is a projector. Also
+$$
+P^{\top} = (QQ^{\top})^{\top} = (Q^{\top})^{\top}Q^{\top} = QQ^{\top} = P,
+$$
+so $P$ is an orthogonal projector.
+
+If $Q$ is square, then $QQ^{\top}=I$, which is the (trivial) projector onto all of $\mathbb{R}^{m}$.
+:::
+
+---
+
+**Example**
+
+Choose $c$ so that $Q$ is an orthogonal matrix.
+
+$$
+Q= c
+\begin{bmatrix}
+ 1 & -1 & -1 & -1 \\
+ -1 & 1 & -1 & -1 \\
+ -1 & -1 & 1 & -1 \\
+ -1 & -1 & -1 & 1\\
+\end{bmatrix}
+$$
+
+::: {.notes}
+Columns must be orthogonal. For example, columns 1 and 2:
+$$
+(1)(-1) + (-1)(1) + (-1)(-1) + (-1)(-1) = -1 - 1 + 1 + 1 = 0.
+$$
+Every pair of columns has the same pattern (two $-1$ products and two $+1$ products), so all pairs are orthogonal.
+
+Columns must have norm 1. Each column of the bracketed matrix has squared norm $1+1+1+1 = 4$, so
+$$
+c^{2}\cdot 4 = 1 \quad\Rightarrow\quad c = \pm\tfrac{1}{2}.
+$$
+:::
+
+## Projector
+
+**Example**
+
+If $P$ is a projector, show that $P^{k}=P$ for all $k\geq 1$.
+
+::: {.notes}
+Proof by induction.
+
+**Base case** ($k=1$): $P^{1}=P$.
+
+**Inductive step:** Assume $P^{k}=P$ for some $k\geq 1$. Then
+$$
+P^{k+1} = P^{k}P = PP = P^{2} = P.
+$$
+By induction, $P^{k}=P$ for all $k\geq 1$.
+:::
+
+## Least Squares
+
+Important to know:
+
+- Least squares problem: $\min_{x}\Vert Ax-b\Vert_{2}^{2}$
+- Normal equations: $A^{\top}A\hat{x}=A^{\top}b$
+- Residual $r=b-A\hat{x}$ is orthogonal to the column space of $A$
+
+---
+
+**Example**
+
+Let $A\in\mathbb{R}^{m\times n}$ ($m\geq n$) have full rank. Show that the minimizer of
+$$
+f(x) = \Vert Ax-b\Vert_{2}^{2}
+$$
+solves the normal equations $A^{\top}Ax = A^{\top}b$.
+
+::: {.notes}
+Since $A$ has full rank, $A^{\top}A$ is invertible, so the normal equations have a unique solution $\hat{x}$. Its residual is orthogonal to the column space of $A$:
+$$
+A^{\top}(b - A\hat{x}) = 0.
+$$
+
+For any $x$, split
+$$
+Ax - b = A(x-\hat{x}) + (A\hat{x} - b).
+$$
+The first term is in the column space of $A$ and the second is orthogonal to it, so by the Pythagorean theorem
+$$
+\Vert Ax-b\Vert_{2}^{2} = \Vert A(x-\hat{x})\Vert_{2}^{2} + \Vert A\hat{x}-b\Vert_{2}^{2} \geq \Vert A\hat{x}-b\Vert_{2}^{2}.
+$$
+
+Full rank means $A(x-\hat{x})\neq 0$ whenever $x\neq\hat{x}$, so $\hat{x}$ is the unique minimizer. Hence the minimizer solves the normal equations.
+:::
+
+## Eigenvalues and Singular Values
+
+Important to know:
+
+- Eigenvalues solve $\det(A-\lambda I)=0$
+- Singular values are the square roots of the eigenvalues of $A^{\top}A$
+
+---
+
+**Example**
+
+Let
+$$
+A = \begin{bmatrix} 3 & 0 \\ 4 & 5 \end{bmatrix}.
+$$
+Compute the eigenvalues and the singular values of $A$.
+
+::: {.notes}
+**Eigenvalues.** $A$ is lower triangular, so the eigenvalues are the diagonal entries: $\lambda_1 = 5$, $\lambda_2 = 3$.
+
+**Singular values.**
+$$
+A^{\top}A = \begin{bmatrix} 3 & 4 \\ 0 & 5 \end{bmatrix}\begin{bmatrix} 3 & 0 \\ 4 & 5 \end{bmatrix} = \begin{bmatrix} 25 & 20 \\ 20 & 25 \end{bmatrix}.
+$$
+Characteristic polynomial: $(25-\lambda)^{2} - 400 = 0$, so $25-\lambda = \pm 20$ and $\lambda = 45, 5$.
+
+Hence $\sigma_1 = \sqrt{45} = 3\sqrt{5}$ and $\sigma_2 = \sqrt{5}$.
+
+Note the eigenvalues and singular values are different. Check: $\sigma_1\sigma_2 = 15 = \vert\det A\vert = \vert\lambda_1\lambda_2\vert$.
+:::
+
+## Optimization: Topic Focus
+
+- Automatic differentiation
+- Finding and classifying critical points
+- Gradient descent vs. Newton's method
+
+## Derivatives
+
+**Example**
+
+Draw the computational graph for
+$$
+f(x,y) = e^{xy} + x^{2}.
+$$
+Use a forward pass and a backward pass to compute $f$, $\frac{\partial f}{\partial x}$, and $\frac{\partial f}{\partial y}$ at $(x,y)=(1,0)$.
+
+---
+
+**Solution**
+
+::: {.notes}
+Computational graph:
+$$
+a = xy, \quad b = e^{a}, \quad c = x^{2}, \quad f = b + c.
+$$
+
+Forward pass at $(1,0)$:
+$$
+a = 0, \quad b = 1, \quad c = 1, \quad f = 2.
+$$
+
+Backward pass, starting from $\bar{f}=1$:
+$$
+\begin{aligned}
+\bar{b} &= \bar{f}\,\frac{\partial f}{\partial b} = 1, \qquad \bar{c} = \bar{f}\,\frac{\partial f}{\partial c} = 1, \\
+\bar{a} &= \bar{b}\,\frac{\partial b}{\partial a} = e^{a} = 1, \\
+\bar{x} &= \bar{a}\,\frac{\partial a}{\partial x} + \bar{c}\,\frac{\partial c}{\partial x} = (1)(y) + (1)(2x) = 0 + 2 = 2, \\
+\bar{y} &= \bar{a}\,\frac{\partial a}{\partial y} = (1)(x) = 1.
+\end{aligned}
+$$
+
+Key point: $x$ feeds into two nodes ($a$ and $c$), so its adjoint is the **sum** of the contributions from both paths.
+
+Check: $\frac{\partial f}{\partial x} = ye^{xy} + 2x = 2$ and $\frac{\partial f}{\partial y} = xe^{xy} = 1$ at $(1,0)$.
+:::
+
+## Finding a Minimum
+
+Important to know:
+
+- First order necessary condition: $f'(x^{*})=0$ (or $\nabla f(x^{*})=0$)
+- Second order sufficient condition: $f''(x^{*})>0$ (or $\nabla^{2}f(x^{*})$ positive definite)
+- Newton step: $x_{k+1} = x_{k} - \frac{f'(x_{k})}{f''(x_{k})}$
+
+---
+
+**Example**
+
+Let $f(x) = x^{4} - 4x^{3}$.
+
+1. Find all critical points of $f$.
+1. Classify each critical point.
+1. Take one step of Newton's method starting from $x_0 = 4$.
+
+::: {.notes}
+1. $f'(x) = 4x^{3} - 12x^{2} = 4x^{2}(x-3)$, so the critical points are $x=0$ and $x=3$.
+
+2. $f''(x) = 12x^{2} - 24x$.
+    - $f''(3) = 108 - 72 = 36 > 0$, so $x=3$ is a local minimum, with $f(3) = -27$.
+    - $f''(0) = 0$, so the test is inconclusive. Since $f'(x) = 4x^{2}(x-3) < 0$ on both sides of $0$, $f$ is decreasing through $x=0$: it is an inflection point, not a minimum or maximum.
+
+3. $f'(4) = 4(16)(1) = 64$ and $f''(4) = 192 - 96 = 96$, so
+$$
+x_1 = 4 - \frac{64}{96} = \frac{10}{3} \approx 3.33,
+$$
+which moves toward the minimizer $x^{*}=3$.
+:::
+
+## Gradient Descent and Newton
+
+**Question**
+
+Compare gradient descent and Newton's method:
+
+1. What are their convergence rates?
+1. What does each iteration cost?
+1. When would you use one versus the other?
+
+::: {.notes}
+**Convergence rates.**
+
+- Gradient descent converges linearly. For a quadratic with SPD $Q$ and exact line search,
+$$
+\Vert x_{k+1} - x^{*}\Vert_{Q}^{2} \leq \left(\frac{\lambda_{n} - \lambda_{1}}{\lambda_{n} + \lambda_{1}}\right)^{2} \Vert x_{k} - x^{*}\Vert_{Q}^{2},
+$$
+so it is slow when the eigenvalues of $Q$ are spread out (ill-conditioned).
+- Newton's method converges quadratically once $x_0$ is close enough to $x^{*}$. On a quadratic it converges in one step.
+
+**Cost per iteration.**
+
+- Gradient descent: compute $\nabla f_k\in\mathbb{R}^{n}$. Cheap.
+- Newton: compute and store $\nabla^{2}f_k\in\mathbb{R}^{n\times n}$ and solve $\nabla^{2}f_k\,p_k = -\nabla f_k$. Expensive for large $n$.
+
+**When to use which.**
+
+- Gradient descent: very large problems (e.g., deep learning), or when the Hessian is unavailable or too costly.
+- Newton: moderate problem size, smooth functions with positive definite Hessians, and when high precision is needed.
+- Newton may diverge from a poor starting point; gradient descent with a line search is more robust far from the solution.
+:::
+
+## Probability: Topic Focus
+
+- Probability axioms and set manipulations
+- PDFs and CDFs
+- Expectation and variance
+- Maximum likelihood estimation
+- Bayes tables
+- Markov chains and steady states
+
+## Probability
+
+**Example**
+
+Using the axioms of probability, show that
+
+1. $P(A\cup B) = P(A) + P(B) - P(A\cap B)$
+1. If $A\subset B$, then $P(A)\leq P(B)$
+
+::: {.notes}
+Key idea: write each set as a union of **disjoint** pieces, then use additivity.
+
+1. $A\cup B = A \cup (A^{c}\cap B)$ and $B = (A\cap B)\cup(A^{c}\cap B)$, both disjoint unions. So
+$$
+P(A\cup B) = P(A) + P(A^{c}\cap B), \qquad P(B) = P(A\cap B) + P(A^{c}\cap B).
+$$
+Substituting $P(A^{c}\cap B) = P(B) - P(A\cap B)$ into the first equation gives
+$$
+P(A\cup B) = P(A) + P(B) - P(A\cap B).
+$$
+
+2. If $A\subset B$ then $B = A\cup (A^{c}\cap B)$, a disjoint union. So
+$$
+P(B) = P(A) + P(A^{c}\cap B) \geq P(A),
+$$
+since probabilities are nonnegative.
+:::
+
+## PDF and CDF
+
+Important to know:
+
+- A PDF satisfies $f(x)\geq 0$ and $\int_{-\infty}^{\infty}f(x)\,dx = 1$
+- CDF: $F(x) = P(X\leq x) = \int_{-\infty}^{x}f(t)\,dt$
+- $P(a< X\leq b) = F(b) - F(a)$
+
+---
+
+**Example**
+
+Let $X$ have PDF
+$$
+f(x) = \begin{cases} cx^{2}, & 0\leq x\leq 3, \\ 0, & \text{otherwise}. \end{cases}
+$$
+
+1. Find $c$.
+1. Find the CDF $F(x)=P(X\leq x)$.
+1. Compute $P(1< X\leq 2)$.
+
+::: {.notes}
+1. $\int_{0}^{3}cx^{2}\,dx = c\cdot\frac{27}{3} = 9c = 1$, so $c = \frac{1}{9}$.
+
+2. For $0\leq x\leq 3$: $F(x) = \int_{0}^{x}\frac{t^{2}}{9}\,dt = \frac{x^{3}}{27}$. So
+$$
+F(x) = \begin{cases} 0, & x<0, \\ \frac{x^{3}}{27}, & 0\leq x\leq 3, \\ 1, & x>3. \end{cases}
+$$
+
+3. $P(1<X\leq 2) = F(2) - F(1) = \frac{8}{27} - \frac{1}{27} = \frac{7}{27}$.
+:::
+
+## Expectation and Variance
+
+Important to know:
+
+- Expectation: $E[X] = \sum_{x} x\,P(X=x)$ (discrete) or $E[X] = \int_{-\infty}^{\infty} x f(x)\,dx$ (continuous)
+- Variance: $V(X) = E\left[(X-\mu)^{2}\right] = E[X^{2}] - \mu^{2}$, where $\mu=E[X]$
+- Covariance: $\operatorname{Cov}(X,Y) = E\left[(X-\mu_{X})(Y-\mu_{Y})\right] = E[XY] - \mu_{X}\mu_{Y}$
+- Correlation: $\rho(X,Y) = \frac{\operatorname{Cov}(X,Y)}{\sigma_{X}\sigma_{Y}}$, with $-1\leq\rho\leq 1$
+
+---
+
+**Example**
+
+Let $X\sim\operatorname{Exp}(\beta)$ with PDF
+$$
+f(x) = \frac{1}{\beta}e^{-x/\beta}, \qquad x\geq 0.
+$$
+Compute $E[X]$ and $V(X)$.
+
+::: {.notes}
+**Mean.** Integrate by parts with $u = x$, $dv = \frac{1}{\beta}e^{-x/\beta}dx$, so $v = -e^{-x/\beta}$:
+$$
+E[X] = \int_{0}^{\infty}\frac{x}{\beta}e^{-x/\beta}\,dx = \Big[-xe^{-x/\beta}\Big]_{0}^{\infty} + \int_{0}^{\infty}e^{-x/\beta}\,dx = 0 + \beta = \beta.
+$$
+
+**Second moment.** Integrate by parts with $u = x^{2}$:
+$$
+E[X^{2}] = \Big[-x^{2}e^{-x/\beta}\Big]_{0}^{\infty} + \int_{0}^{\infty}2xe^{-x/\beta}\,dx = 0 + 2\beta\int_{0}^{\infty}\frac{x}{\beta}e^{-x/\beta}\,dx = 2\beta E[X] = 2\beta^{2}.
+$$
+
+**Variance.**
+$$
+V(X) = E[X^{2}] - (E[X])^{2} = 2\beta^{2} - \beta^{2} = \beta^{2}.
+$$
+:::
+
+## MLE Problem
+
+Important to know:
+
+- Likelihood: $\mathcal{L}_{n}(\theta) = \prod_{i=1}^{n} f(x_i;\theta)$
+- Log-likelihood: $\ell_{n}(\theta) = \log\mathcal{L}_{n}(\theta)$
+- Solve $\frac{d}{d\theta}\ell_{n}(\theta) = 0$ for $\hat{\theta}$
+
+---
+
+**Example**
+
+Suppose that $X$ follows a Poisson distribution with parameter $\theta>0$,
+$$
+P(X=x) = \frac{\theta^{x}e^{-\theta}}{x!}, \qquad x = 0, 1, 2, \ldots
+$$
+The data sample $x_1,\ldots,x_n$ has size $n$.<br>
+Find the maximum likelihood estimator of $\theta$.
+
+::: {.notes}
+Likelihood:
+$$
+\mathcal{L}_{n}(\theta) = \prod_{i=1}^{n}\frac{\theta^{x_i}e^{-\theta}}{x_i!} = \frac{\theta^{\sum_i x_i}e^{-n\theta}}{\prod_i x_i!}.
+$$
+Log-likelihood:
+$$
+\ell_{n}(\theta) = \left(\sum_{i=1}^{n}x_i\right)\log\theta - n\theta - \sum_{i=1}^{n}\log(x_i!).
+$$
+Set the derivative to zero:
+$$
+0 = \frac{d}{d\theta}\ell_{n}(\theta) = \frac{1}{\theta}\sum_{i=1}^{n}x_i - n
+\quad\Rightarrow\quad \hat{\theta} = \frac{1}{n}\sum_{i=1}^{n}x_i = \bar{x}.
+$$
+Check: $\ell_{n}''(\theta) = -\frac{1}{\theta^{2}}\sum_i x_i < 0$, so this is a maximum.
+
+The MLE is the sample mean, which makes sense since $E[X]=\theta$.
+:::
+
+## Bayes Table
+
+Ezra's eclectic candy shop produces bags of jelly beans. In 2025, the color mix of the jelly beans was 25% blue, 25% yellow, 25% red, 15% green, and 10% orange. In 2026, Ezra decided to add pink jelly beans to the mix. Bags of jelly beans now consist of 20% pink, 20% blue, 20% yellow, 15% red, 10% green, and 15% orange.
+
+A friend of yours has two bags of Ezra's jelly beans, one from 2025 and one from 2026. They won't tell you which one is which, but they give you one jelly bean from each bag. One is yellow and the other is green. What is the probability that the yellow jelly bean came from the 2025 bag?
+
+---
+
+Fill in the Bayes table.
+
+| Hypothesis | Prior | Likelihood | Unnormalized | Posterior |
+|---|---|---|---|---|
+| $H_1$: yellow from 2025, green from 2026 | | | | |
+| $H_2$: yellow from 2026, green from 2025 | | | | |
+
+::: {.notes}
+Prior: each hypothesis is equally likely, $\frac{1}{2}$.
+
+Likelihood:
+
+- $H_1$: $P(\text{yellow}\mid 2025)\,P(\text{green}\mid 2026) = 0.25\times 0.10 = 0.025$
+- $H_2$: $P(\text{yellow}\mid 2026)\,P(\text{green}\mid 2025) = 0.20\times 0.15 = 0.030$
+
+| Hypothesis | Prior | Likelihood | Unnormalized | Posterior |
+|---|---|---|---|---|
+| $H_1$ | $1/2$ | $0.025$ | $0.0125$ | $5/11\approx 0.455$ |
+| $H_2$ | $1/2$ | $0.030$ | $0.0150$ | $6/11\approx 0.545$ |
+
+Total probability of the data: $0.0125 + 0.015 = 0.0275$.
+
+The probability that the yellow jelly bean came from the 2025 bag is $\frac{0.0125}{0.0275} = \frac{5}{11}\approx 0.455$.
+:::
+
+## Markov Chain
+
+Important to know:
+
+- Column-stochastic transition matrix: $T_{ij} = P(X_{n+1}=i\mid X_n=j)$, columns sum to 1
+- Steady state: $T\boldsymbol{\pi} = \boldsymbol{\pi}$ with entries of $\boldsymbol{\pi}$ summing to 1
+
+---
+
+**Example**
+
+:::: {.columns}
+::: {.column width="50%"}
+```{mermaid}
+flowchart LR
+  A((A)) -->|0.5| B((B))
+  B -->|0.25| A
+  B -->|0.25| C((C))
+  C -->|0.5| B
+  A -->|0.5| A
+  B -->|0.5| B
+  C -->|0.5| C
+```
+:::
+::: {.column width="50%"}
+1. Write the transition matrix $T$ for this chain with states $\{A, B, C\}$.
+1. Find the steady state $\boldsymbol{\pi}$.
+:::
+::::
+
+::: {.notes}
+1. Column $j$ holds the probabilities of leaving state $j$:
+$$
+T = \begin{bmatrix}
+0.5 & 0.25 & 0 \\
+0.5 & 0.5 & 0.5 \\
+0 & 0.25 & 0.5
+\end{bmatrix}.
+$$
+Each column sums to 1.
+
+2. Solve $(T-I)\boldsymbol{\pi} = 0$:
+$$
+\begin{aligned}
+-0.5\pi_A + 0.25\pi_B &= 0 \quad\Rightarrow\quad \pi_B = 2\pi_A, \\
+0.25\pi_B - 0.5\pi_C &= 0 \quad\Rightarrow\quad \pi_B = 2\pi_C.
+\end{aligned}
+$$
+So $\boldsymbol{\pi}\propto[1, 2, 1]^{\top}$. Normalizing so the entries sum to 1:
+$$
+\boldsymbol{\pi} = \begin{bmatrix}\tfrac{1}{4} \\ \tfrac{1}{2} \\ \tfrac{1}{4}\end{bmatrix}.
+$$
+Check the middle row: $0.5\cdot\tfrac{1}{4} + 0.5\cdot\tfrac{1}{2} + 0.5\cdot\tfrac{1}{4} = \tfrac{1}{2}$.
+:::

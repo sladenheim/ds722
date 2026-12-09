@@ -30,6 +30,7 @@ project:
     # - Lec24-HiddenMarkovModels.qmd   # empty file; re-add once it has content
     # - Lec25-SamplingAlgorithms.qmd   # empty file; re-add once it has content
     - LecYY-MidtermReview.qmd
+    - LecZZ-FinalReview.qmd
 
 website:
   title: "DS722"
